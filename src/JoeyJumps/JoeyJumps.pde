@@ -4,6 +4,7 @@ Gif myAnimation;
 Player joey;
 Item[] food_leaf = new Item[2];
 Obstacle[] cactus = new Obstacle[2];
+Item[] coin = new Item [1];
 
 PImage cloud1;
 PImage cloud2;
@@ -28,6 +29,7 @@ void setup() {
   food_leaf[1] = new Item(1000, loadImage("Food_Leaf.png"));
   cactus[0] = new Obstacle(800, loadImage("cactus1.png"));
   cactus[1] = new Obstacle(1200, loadImage("cactus2.png"));
+  coin[0] = new Item (400, loadImage("Kangacoin.png"));
 
   myAnimation = new Gif(this, "kangaroo3.gif");
   myAnimation.play();
@@ -41,16 +43,18 @@ void draw() {
   image(grass1, -80, 30, 1000, 950);
   image(grass2, 0, 305, 200, 150);
   image(grass3, 90, 307, 200, 150);
-  image(grass4, 150, 306, 200, 150);
+  image(grass4, 150, 307, 200, 150);
   //joey.display();
   food_leaf[0].display();
   food_leaf[1].display();
   cactus[0].display();
   cactus[1].display();
+  coin[0].display();
   cactus[0].move();
   cactus[1].move();
   food_leaf[0].move();
   food_leaf[1].move();
+  coin[0].move();
   image(myAnimation, joey.x, joey.jump(), 250, 250);
 }
 
