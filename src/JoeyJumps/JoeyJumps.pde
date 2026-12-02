@@ -1,10 +1,14 @@
 // Elle Birgenheier
+char screen = 's';  // start, play, game over, win
+int score = 0;
+PImage p1;
 import gifAnimation.*;
 Gif myAnimation;
 Player joey;
 Item[] food_leaf = new Item[2];
 Obstacle[] cactus = new Obstacle[2];
 Item[] coin = new Item [1];
+Button[] Buttons = new Button[2];
 
 PImage cloud1;
 PImage cloud2;
@@ -16,6 +20,7 @@ PImage grass4;
 
 
 
+
 void setup() {
   cloud1 = loadImage("cloud1.png");
   cloud2 = loadImage("cloud2.png");
@@ -23,6 +28,9 @@ void setup() {
   grass2 = loadImage("grass2.png");
   grass3 = loadImage("grass3.png");
   grass4 = loadImage("grass4.png");
+  p1 = loadImage("startScreen.png");
+  Buttons[0] = new Button(60, 280, "Play", 40);
+  Buttons[1] = new Button(100, 100, "Shop", 40);
   size(800, 500);
   joey = new Player();
   food_leaf[0] = new Item(400, loadImage("Food_Leaf.png"));
@@ -60,6 +68,8 @@ void draw() {
   image(grass3, 730, 307, 200, 150);
   image(grass4, 750, 320, 200, 150);
   //joey.display();
+  Buttons[0].display();
+  Buttons[1].display();
   food_leaf[0].display();
   food_leaf[1].display();
   cactus[0].display();
@@ -71,7 +81,43 @@ void draw() {
   food_leaf[1].move();
   coin[0].move();
   image(myAnimation, joey.x, joey.jump(), 250, 250);
+  switch (screen) {
+    case 's':
+      drawStart();
+      break;
+    case 'p':
+      drawPlay();
+      break;
+    case 'g':
+      drawGameOver();
+      break;
+    case 'w':
+      drawWin();
+      break;
+  }
 }
+// Adam McConkie's method
+void drawStart() {
+  //image(p1, 0, 0);
+}
+
+void drawPlay() {
+  text("Playing", 0, 0);
+  drawScorePanel();
+}
+
+void drawScorePanel() {
+  text("Score: " + score, 30, 85);
+}
+
+void drawGameOver() {
+  text("Game Over. Final score: " + score, 30, 50);
+}
+
+void drawWin() {
+  text("You win! Final score: " + score, 30, 50);
+}
+
 
 void keyPressed() {
   //myPlayer.keyPressed();
