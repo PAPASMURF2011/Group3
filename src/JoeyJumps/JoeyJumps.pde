@@ -144,6 +144,10 @@ void keyPressed() {
     joey.jump();
       screen = 'p';
     }
+     if (screen == 's' && key == ' ') {
+    score = 0;
+    screen = 'p';
+  }
   }
 
 //void mousePressed() {
