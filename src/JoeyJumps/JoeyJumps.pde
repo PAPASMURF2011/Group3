@@ -8,7 +8,7 @@ Player joey;
 Item[] food_leaf = new Item[2];
 Obstacle[] cactus = new Obstacle[2];
 Item[] coin = new Item [1];
-Button[] Buttons = new Button[2];
+
 
 PImage cloud1;
 PImage cloud2;
@@ -45,8 +45,8 @@ void setup() {
   grass3 = loadImage("grass3.png");
   grass4 = loadImage("grass4.png");
   p1 = loadImage("startScreen.png");
-  Buttons[0] = new Button(60, 280, "Play", 40);
-  Buttons[1] = new Button(100, 100, "Shop", 40);
+  
+  
   size(800, 500);
   joey = new Player();
   food_leaf[0] = new Item(400, loadImage("Food_Leaf.png"));
@@ -84,18 +84,18 @@ void draw() {
   image(grass3, 730, 307, 200, 150);
   image(grass4, 750, 320, 200, 150);
   //joey.display();
-  Buttons[0].display();
-  Buttons[1].display();
   food_leaf[0].display();
   food_leaf[1].display();
   cactus[0].display();
   cactus[1].display();
   coin[0].display();
+  if (screen == 'p') {
   cactus[0].move();
   cactus[1].move();
   food_leaf[0].move();
   food_leaf[1].move();
   coin[0].move();
+  }
   image(myAnimation, joey.x, joey.jump(), 250, 250);
   switch (screen) {
     case 's':
@@ -114,7 +114,10 @@ void draw() {
 }
 // Adam McConkie's method
 void drawStart() {
-  //image(p1, 0, 0);
+  image(p1, 0, 0);
+  fill(255);
+  textSize(30);
+  text("Press Space to Play", 255, 250);
 }
 
 void drawPlay() {
@@ -139,8 +142,10 @@ void keyPressed() {
   //myPlayer.keyPressed();
   if (key == ' ' || keyCode == 38 ) {
     joey.jump();
+      screen = 'p';
+    }
   }
-}
+
 //void mousePressed() {
 //  joey.jump();
 //}
