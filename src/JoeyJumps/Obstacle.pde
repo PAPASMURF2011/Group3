@@ -4,7 +4,6 @@ class Obstacle {
   // Member Variable
   int x,y,w,h;
   PImage p1;
-  boolean collidesWithPlayer;
   
   // Constructor
 Obstacle(int x, PImage p1) {
@@ -13,7 +12,6 @@ Obstacle(int x, PImage p1) {
   w = 150;
   h = 150;
   this.p1 = p1;
-  collidesWithPlayer = false;
 
   }
 
@@ -25,13 +23,21 @@ void display() {
 void move() {
 x=x-6;
 }
+boolean collision(float x1, float y1, float r1,
+                  float x2, float y2, float r2) {
 
-void collisionCheck() {
-//if () {}
-//else {}
+   return dist(x1, y1, x2, y2) < r1 + r2;
 }
+//void checkObstacles() {
+//  for (int i = obstacles.size() - 1; i >= 0; i--) {
+//    Obstacle o = obstacles.get(i);
+
+//    if (collision(mouseX, mouseY, 0, o.x, o.y, o.radius)) {
+//      score += 10;
+//      break;
+    
+//  }
+//}
+//}
 
 }
-
-
-//dist method: establishes a distance between 2 point on the screen
