@@ -104,14 +104,21 @@ void drawPlay() {
   food_leaf[1].move();
   coin[0].move();
   }
-  text("Playing", 0, 0);
+ void drawPlay() {
   drawScorePanel();
+  drawCoinPanel();
 }
 //William Davis Method
+void drawCoinPanel (){
+  fill(0);
+  text("Coins:" + coins, 30, 55);
+}
+
 void drawScorePanel() {
   fill(0);
-  text("Score: " + score, 30, 85);
+  text("Score:" + score, 30, 85);
   score += 1;
+}
 }
 
 void drawGameOver() {
