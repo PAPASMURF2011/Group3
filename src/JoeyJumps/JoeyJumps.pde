@@ -7,7 +7,6 @@ import gifAnimation.*;
 Gif myAnimation;
 Player joey;
 Item[] food_leaf = new Item[2];
-//Obstacle[] cactus = new Obstacle[2];
 ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
 Item[] coin = new Item [1];
 Timer objDist;
@@ -47,7 +46,7 @@ void setup() {
   grass3 = loadImage("grass3.png");
   grass4 = loadImage("grass4.png");
   p1 = loadImage("startScreen.png");
-  objDist = new Timer(2000);
+  objDist = new Timer(7000);
   objDist.start();
   
   size(800, 500);
@@ -90,10 +89,10 @@ void drawStart() {
 
 void drawPlay() {
   background(#7CBFF5);
-  text("Playing", 0, 0);
+  //text("Playing", 0, 0);
   if(objDist.isFinished()) {
   //add object
-  obstacles.add(new Obstacle(width+50));
+  obstacles.add(new Obstacle(850, loadImage("cactus1.png")));
   //restart timer 
   objDist.start();
   }
@@ -127,17 +126,13 @@ void drawPlay() {
   //joey.display();
   food_leaf[0].display();
   food_leaf[1].display();
-  //cactus[0].display();
-  //cactus[1].display();
   coin[0].display();
-  if (screen == 'p') {
-  //cactus[0].move();
-  //cactus[1].move();
   food_leaf[0].move();
   food_leaf[1].move();
   coin[0].move();
   drawScorePanel();
 drawCoinPanel();
+
 }
 
 void drawScorePanel() {
