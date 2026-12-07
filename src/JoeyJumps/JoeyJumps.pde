@@ -119,7 +119,7 @@ void drawScorePanel() {
   text("Score:" + score, 30, 85);
   score += 1;
 }
-}
+
 
 void drawGameOver() {
   text("Game Over. Final score: " + score, 30, 50);
