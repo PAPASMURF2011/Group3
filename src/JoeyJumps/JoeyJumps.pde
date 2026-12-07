@@ -1,6 +1,7 @@
 // Elle Birgenheier
 char screen = 's';  // start, play, game over, win
 int score = 0;
+int coins = 0;
 PImage p1;
 import gifAnimation.*;
 Gif myAnimation;
@@ -135,12 +136,17 @@ void drawPlay() {
   food_leaf[0].move();
   food_leaf[1].move();
   coin[0].move();
-  }
   drawScorePanel();
+drawCoinPanel();
 }
 
 void drawScorePanel() {
   text("Score: " + score, 30, 85);
+}
+//William Davis Method
+void drawCoinPanel (){
+  fill(0);
+  text("Coins:" + coins, 30, 55);
 }
 
 void drawGameOver() {
