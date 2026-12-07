@@ -43,7 +43,33 @@ void setup() {
 
 void draw() {
   background(#7CBFF5);
-  image(cloud1, 50, -40, 350, 300);
+ 
+  image(myAnimation, joey.x, joey.jump(), 250, 250);
+  switch (screen) {
+    case 's':
+      drawStart();
+      break;
+    case 'p':
+      drawPlay();
+      break;
+    case 'g':
+      drawGameOver();
+      break;
+    case 'w':
+      drawWin();
+      break;
+  }
+}
+// Adam McConkie's method
+void drawStart() {
+  image(p1, 0, 0);
+  fill(255);
+  textSize(30);
+  text("Press Space to Play", 255, 250);
+}
+
+void drawPlay() {
+ image(cloud1, 50, -40, 350, 300);
   image(cloud2, 500, -40, 250, 300);
   image(cloud2, 300, -20, 250, 200);
   image(grass1, -80, 30, 1000, 950);
@@ -78,31 +104,6 @@ void draw() {
   food_leaf[1].move();
   coin[0].move();
   }
-  image(myAnimation, joey.x, joey.jump(), 250, 250);
-  switch (screen) {
-    case 's':
-      drawStart();
-      break;
-    case 'p':
-      drawPlay();
-      break;
-    case 'g':
-      drawGameOver();
-      break;
-    case 'w':
-      drawWin();
-      break;
-  }
-}
-// Adam McConkie's method
-void drawStart() {
-  image(p1, 0, 0);
-  fill(255);
-  textSize(30);
-  text("Press Space to Play", 255, 250);
-}
-
-void drawPlay() {
   text("Playing", 0, 0);
   drawScorePanel();
 }
