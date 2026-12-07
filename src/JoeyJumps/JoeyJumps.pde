@@ -112,7 +112,7 @@ void draw() {
       break;
   }
 }
-// Adam McConkie's method
+// Adam McConkie's method - makes the start screen show when the project starts running.
 void drawStart() {
   image(p1, 0, 0);
   fill(255);
