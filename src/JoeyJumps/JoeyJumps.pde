@@ -67,6 +67,17 @@ void drawStart() {
   textSize(30);
   text("Press Space to Play", 255, 250);
 }
+void checkObstacles() {
+    for (int i = obstacles.size() - 1; i >= 0; i--) {
+      Obstacle o = obstacles.get(i);
+
+      if (o.collision(o.x,o.y,50,joey.x,joey.y,50)) {
+        joey.health = joey.health-1;
+        obstacles.remove(o);
+        break;
+      }
+    }
+  }
 
 void drawPlay() {
   background(#7CBFF5);
