@@ -26,7 +26,7 @@ void setup() {
   grass3 = loadImage("grass3.png");
   grass4 = loadImage("grass4.png");
   p1 = loadImage("startScreen.png");
-  objDist = new Timer(7000);
+  objDist = new Timer(5000);
   objDist.start();
   
   size(800, 500);
