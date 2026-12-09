@@ -191,8 +191,8 @@ void mousePressed() {
 void moveGrass() {
   //change x
   //display graphic
-  grassx = grassx -2;
-  image(grassa, grassx, 305);
+  grassx = grassx -4;
+  image(grassa, grassx, 259, 800,200);
   if (grassx < -6) {
     grassx = width;
   }
