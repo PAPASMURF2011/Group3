@@ -19,7 +19,7 @@ class Obstacle {
     image(p1, x, y, w, h);
   }
   void move() {
-    x=x-6;
+    x=x-10;
   }
   boolean collision(float x1, float y1, float r1,
     float x2, float y2, float r2) {
