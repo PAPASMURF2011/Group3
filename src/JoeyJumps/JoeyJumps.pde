@@ -3,7 +3,7 @@ char screen = 's';  // start, play, game over, win
 int score = 0;
 int coins = 0;
 PImage p1;
-import gifAnimation.*;
+//import gifAnimation.*;
 Gif myAnimation;
 Player joey;
 Item[] food_leaf = new Item[2];
@@ -30,7 +30,7 @@ void setup() {
   objDist.start();
   
   size(800, 500);
-  joey = new Player();
+  joey = new Player(this,100,500);
   food_leaf[0] = new Item(400, loadImage("Food_Leaf.png"));
   food_leaf[1] = new Item(1000, loadImage("Food_Leaf.png"));
   //cactus[0] = new Obstacle(800, loadImage("cactus1.png"));
@@ -43,7 +43,7 @@ void setup() {
 
 void draw() {
   background(#7CBFF5);
-  image(myAnimation, joey.x, joey.jump(), 250, 250);
+  //image(myAnimation, joey.x, joey.jump(), 250, 250);
   switch (screen) {
     case 's':
       drawStart();
@@ -103,7 +103,8 @@ void drawPlay() {
   image(grass2, 700, 305, 200, 150);
   image(grass3, 730, 307, 200, 150);
   image(grass4, 750, 320, 200, 150);
-  //joey.display();
+  joey.update();
+  joey.display();
   food_leaf[0].display();
   food_leaf[1].display();
   coin[0].display();
