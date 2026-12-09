@@ -1,4 +1,5 @@
 // Elle Birgenheier
+import gifAnimation.*;
 char screen = 's';  // start, play, game over, win
 int score = 0;
 int coins = 0;
