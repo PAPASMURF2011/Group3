@@ -6,7 +6,7 @@ class Player {
   float h = 250; 
   float velocityY = 0;
   float gravity = 0.5;
-  float jumpPower = -12;
+  float jumpPower = -15;
   float ground = 480;
 
   boolean onGround = true;
