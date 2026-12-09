@@ -22,7 +22,7 @@ class Item {
     image(p1, x, y, w, h);
   }
   void move() {
-    x=x-6;
+    x=x-10;
   }
   void collisionCheck() {
    // if(){}
