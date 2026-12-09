@@ -15,22 +15,26 @@ Timer objDist;
 PImage cloud1;
 PImage cloud2;
 PImage grass1;
-PImage grass2;
-PImage grass3;
-PImage grass4;
+//PImage grass2;
+//PImage grass3;
+//PImage grass4;
+PImage grassa;
+int grassx;
 
 void setup() {
   cloud1 = loadImage("cloud1.png");
   cloud2 = loadImage("cloud2.png");
   grass1 = loadImage("grass1.png");
-  grass2 = loadImage("grass2.png");
-  grass3 = loadImage("grass3.png");
-  grass4 = loadImage("grass4.png");
+  //grass2 = loadImage("grass2.png");
+  //grass3 = loadImage("grass3.png");
+  //grass4 = loadImage("grass4.png");
   p1 = loadImage("startScreen.png");
+grassa = loadImage("grassa.gif");
   objDist = new Timer(5000);
   objDist.start();
   
   size(800, 500);
+grassx = width;
   joey = new Player(this,100,500);
   food_leaf[0] = new Item(400, loadImage("Food_Leaf.png"));
   food_leaf[1] = new Item(1000, loadImage("Food_Leaf.png"));
@@ -97,24 +101,26 @@ void drawPlay() {
   image(cloud2, 500, -40, 250, 300);
   image(cloud2, 300, -20, 250, 200);
   image(grass1, -80, 30, 1000, 950);
-  image(grass2, -30, 305, 200, 150);
-  image(grass3, 40, 307, 200, 150);
-  image(grass4, 75, 320, 200, 150);
-  image(grass2, 112, 305, 200, 150);
-  image(grass3, 175, 307, 200, 150);
-  image(grass4, 210, 320, 200, 150);
-  image(grass2, 245, 305, 200, 150);
-  image(grass3, 320, 307, 200, 150);
-  image(grass4, 360, 320, 200, 150);
-  image(grass2, 400, 305, 200, 150);
-  image(grass3, 475, 307, 200, 150);
-  image(grass4, 515, 320, 200, 150);
-  image(grass2, 560, 305, 200, 150);
-  image(grass3, 620, 307, 200, 150);
-  image(grass4, 660, 320, 200, 150);
-  image(grass2, 700, 305, 200, 150);
-  image(grass3, 730, 307, 200, 150);
-  image(grass4, 750, 320, 200, 150);
+image(grassa, -80, 30, 1000, 950);
+  moveGrass();
+  //image(grass2, -30, 305, 200, 150);
+ //image(grass3, 40, 307, 200, 150);
+  //image(grass4, 75, 320, 200, 150);
+  //image(grass2, 112, 305, 200, 150);
+  //image(grass3, 175, 307, 200, 150);
+ // image(grass4, 210, 320, 200, 150);
+ //image(grass2, 245, 305, 200, 150);
+ //image(grass3, 320, 307, 200, 150);
+  //image(grass4, 360, 320, 200, 150);
+ //image(grass2, 400, 305, 200, 150);
+  //image(grass3, 475, 307, 200, 150);
+  //image(grass4, 515, 320, 200, 150);
+  //image(grass2, 560, 305, 200, 150);
+  //image(grass3, 620, 307, 200, 150);
+ //image(grass4, 660, 320, 200, 150);
+  //image(grass2, 700, 305, 200, 150);
+  //image(grass3, 730, 307, 200, 150);
+  //image(grass4, 750, 320, 200, 150);
   joey.update();
   joey.display();
   food_leaf[0].display();
@@ -125,6 +131,7 @@ void drawPlay() {
   coin[0].move();
   drawScorePanel();
 drawCoinPanel();
+ moveGrass();
 
 }
 
@@ -164,4 +171,14 @@ void keyPressed() {
 //}
 void mousePressed() {
   joey.jump();
+}
+
+void moveGrass() {
+  //change x
+  //display graphic
+  grassx = grassx -2;
+  image(grassa, grassx, 305);
+  if (grassx < -6) {
+    grassx = width;
+  }
 }
