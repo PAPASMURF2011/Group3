@@ -18,26 +18,6 @@ PImage grass2;
 PImage grass3;
 PImage grass4;
 
-//int playStartedAt;
-
-//playStartedAt = millis();
-//screen = 'p';
-
-//Score Will Davis
-//void drawPlay() {
-  //int elapsed = millis() - playStartedAt;
-  //int secondsLeft = max(0, ceil((5000 - elapsed) / 1000.0f));
-
-  //drawScorePanel();
-  //text("Time left: " + secondsLeft, 30, 120);
-
-  //if (elapsed >= 5000) {
-   // screen = 'g';
- // }
-//}
-
-
-
 void setup() {
   cloud1 = loadImage("cloud1.png");
   cloud2 = loadImage("cloud2.png");
