@@ -2,12 +2,12 @@
 class Player {
 
   float x,y;
-  float w = 350; 
-  float h = 350; 
+  float w = 250; 
+  float h = 250; 
   float velocityY = 0;
   float gravity = 0.5;
   float jumpPower = -12;
-  float ground = 575;
+  float ground = 480;
 
   boolean onGround = true;
 
