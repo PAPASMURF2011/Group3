@@ -1,59 +1,56 @@
 // Isabella Cox
-
 class Player {
-  
-  // member variables
-  float x, y, w, h, health, gravity, groundLevel, vy, jumpStrength;
-  color c1;
-  PImage p1, p2;
-  boolean isGrounded;
 
-  // constructor
-  Player() {
-    x = 50;
-    y = 320;
-    w = 200;
-    h = 250;
-    health = 3;
-    gravity = .5;
-    groundLevel = 200;
-    vy = 0;
-    jumpStrength = -15;
-    c1 = color(244, 55, 77);
-    p1 = loadImage("kangaroo3.gif");
-    isGrounded = false;
+  float x,y;
+  float w = 350; 
+  float h = 350; 
+  float velocityY = 0;
+  float gravity = 0.5;
+  float jumpPower = -12;
+  float ground = 575;
+
+  boolean onGround = true;
+
+  Gif idleAnimation;
+  Gif jumpAnimation;
+
+  Player(PApplet app, float x, float y) {
+    this.x = x;
+    this.y = y;
+
+    idleAnimation = new Gif(app, "kangaroo3.gif");
+    jumpAnimation = new Gif(app, "kangaroo3.gif");
+
+    idleAnimation.loop();
+    jumpAnimation.loop();
   }
 
-  // member methods
-  void display() {
-    //image(p1, x, y, w, h);
+  // Initiates a jump when the player is grounded.
+  void jump() {
+    if (onGround) {
+      velocityY = jumpPower;
+      onGround = false;
+    }
+  }
 
-    vy += gravity;
-    y+= vy;
+  // Applies gravity and checks for landing.
+  void update() {
+    velocityY += gravity;
+    y += velocityY;
 
-    if (y>= groundLevel) {
-      y = groundLevel;
-      isGrounded = true;
+    if (y >= ground) {
+      y = ground;
+      velocityY = 0;
+      onGround = true;
+    }
+  }
+
+  // Selects the appropriate player animation.
+ void display() {
+    if (onGround) {
+      image(idleAnimation, x, y - h, w, h);
     } else {
-      isGrounded = false;
+      image(jumpAnimation, x, y - h, w, h);
     }
-
- //switch between kangaroo3 and kangaroorun to make the kangaroo run
-   
-
-    //line(0, groundLevel + 20, width, groundLevel + 20);
-  }
-  float jump() {
-
-    if (isGrounded) {
-      vy = jumpStrength;
-    }
-return y;
   }
 }
-//void keyPressed() {
-//  //when spacebar is pressed joey jumps
-//  if(key == ' ' && isGrounded) {
-//    vy = jumpStrength;
-//  }
-//}
