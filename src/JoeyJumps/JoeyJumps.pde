@@ -9,8 +9,10 @@ Gif myAnimation;
 Player joey;
 Item[] food_leaf = new Item[2];
 ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
+ArrayList<Item> Items = new ArrayList<Item>();
 Item[] coin = new Item [1];
 Timer objDist;
+Timer leaDist;
 
 PImage cloud1;
 PImage cloud2;
@@ -32,6 +34,8 @@ void setup() {
 grassa = loadImage("grassa.gif");
   objDist = new Timer(5000);
   objDist.start();
+ leaDist = new Timer(4000);
+  leaDist.start();
   
   size(800, 500);
 grassx = width;
@@ -76,7 +80,7 @@ void checkObstacles() {
       Obstacle o = obstacles.get(i);
 
       if (o.collision(o.x,o.y,50,joey.x,joey.y,50)) {
-        joey.health = joey.health-1;
+        joey.h = joey.h-1;
         obstacles.remove(o);
         break;
       }
@@ -97,6 +101,17 @@ void drawPlay() {
   o.display();
   o.move();
 }
+ if (leaDist.isFinished()) {
+    //add leaf
+    Items.add(new Item(850, loadImage("Food_Leaf.png")));
+    //restart timer
+    leaDist.start();
+  }
+  //show Item
+  for (Item i : Items) {
+    i.display();
+    i.move();
+  }
   image(cloud1, 50, -40, 350, 300);
   image(cloud2, 500, -40, 250, 300);
   image(cloud2, 300, -20, 250, 200);
