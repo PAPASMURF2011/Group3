@@ -24,6 +24,7 @@ PImage grassa;
 int grassx;
 
 void setup() {
+ joey = new Player(this,100,500);
   cloud1 = loadImage("cloud1.png");
   cloud2 = loadImage("cloud2.png");
   grass1 = loadImage("grass1.png");
@@ -39,7 +40,6 @@ grassa = loadImage("grassa.gif");
   
   size(800, 500);
 grassx = width;
-  joey = new Player(this,100,500);
   food_leaf[0] = new Item(400, loadImage("Food_Leaf.png"));
   food_leaf[1] = new Item(1000, loadImage("Food_Leaf.png"));
   //cactus[0] = new Obstacle(800, loadImage("cactus1.png"));
