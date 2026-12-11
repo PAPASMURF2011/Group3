@@ -16,6 +16,7 @@ Item[] coin = new Item [1];
 Timer objDist;
 Timer leaDist;
 Timer cloudDist;
+Timer CoiDist;
 //PImage cloud1;
 //PImage cloud2;
 PImage grass1;
@@ -27,8 +28,8 @@ int grassx;
 
 void setup() {
   joey = new Player(this, 100, 500);
- // cloud1 = loadImage("cloud1.png");
- // cloud2 = loadImage("cloud2.png");
+  // cloud1 = loadImage("cloud1.png");
+  // cloud2 = loadImage("cloud2.png");
   grass1 = loadImage("grass1.png");
   //grass2 = loadImage("grass2.png");
   //grass3 = loadImage("grass3.png");
@@ -41,7 +42,7 @@ void setup() {
   leaDist.start();
   CoiDist = new Timer (3000);
   CoiDist.start();
- cloudDist = new Timer(3000);
+  cloudDist = new Timer(3000);
   cloudDist.start();
 
   size(800, 500);
@@ -81,17 +82,7 @@ void drawStart() {
   textSize(30);
   text("Press Space to Play", 255, 250);
 }
-void checkObstacles() {
-  for (int i = obstacles.size() - 1; i >= 0; i--) {
-    Obstacle o = obstacles.get(i);
 
-    if (o.collision(o.x, o.y, 50, joey.x, joey.y, 50)) {
-      joey.h = joey.h-1;
-      obstacles.remove(o);
-      break;
-    }
-  }
-}
 
 void drawPlay() {
   background(#7CBFF5);
@@ -103,11 +94,17 @@ void drawPlay() {
     //restart timer
     objDist.start();
   }
-  //show cactus
-  for (Obstacle o : obstacles) {
+
+  for (int i = 0; i < obstacles.size(); i++) {
+    Obstacle o = obstacles.get(i);
     o.display();
     o.move();
+    if (o.collision(o.x, o.y, 125, joey.x, joey.y, 150)) {
+      joey.health = joey.health-1;
+      obstacles.remove(o);
+    }
   }
+
   if (leaDist.isFinished()) {
     //add leaf
     Items.add(new Item(850, loadImage("Food_Leaf.png")));
@@ -130,19 +127,19 @@ void drawPlay() {
     c.display();
     c.move();
   }
- if (cloudDist.isFinished()) {
+  if (cloudDist.isFinished()) {
     //add clouds
     clouds.add(new Cloud(850, loadImage("cloud1.png")));
     //restart timer
     cloudDist.start();
   }
-   for (Cloud c : clouds) {
+  for (Cloud c : clouds) {
     c.display();
     c.move();
   }
   //image(cloud1, 50, -40, 350, 300);
   //image(cloud2, 500, -40, 250, 300);
- // image(cloud2, 300, -20, 250, 200);
+  // image(cloud2, 300, -20, 250, 200);
   image(grass1, -80, 30, 1000, 950);
   image(grassa, -80, 30, 1000, 950);
   moveGrass();
@@ -224,4 +221,3 @@ void moveGrass() {
     grassx = width;
   }
 }
-
