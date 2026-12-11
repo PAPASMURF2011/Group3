@@ -11,13 +11,13 @@ Item[] food_leaf = new Item[2];
 ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
 ArrayList<Item> Items = new ArrayList<Item>();
 ArrayList<Item> Coins = new ArrayList<Item>();
+ArrayList<Cloud> clouds = new ArrayList<Cloud>();
 Item[] coin = new Item [1];
 Timer objDist;
 Timer leaDist;
-Timer CoiDist;
-
-PImage cloud1;
-PImage cloud2;
+Timer cloudDist;
+//PImage cloud1;
+//PImage cloud2;
 PImage grass1;
 //PImage grass2;
 //PImage grass3;
@@ -27,8 +27,8 @@ int grassx;
 
 void setup() {
   joey = new Player(this, 100, 500);
-  cloud1 = loadImage("cloud1.png");
-  cloud2 = loadImage("cloud2.png");
+ // cloud1 = loadImage("cloud1.png");
+ // cloud2 = loadImage("cloud2.png");
   grass1 = loadImage("grass1.png");
   //grass2 = loadImage("grass2.png");
   //grass3 = loadImage("grass3.png");
@@ -41,6 +41,8 @@ void setup() {
   leaDist.start();
   CoiDist = new Timer (3000);
   CoiDist.start();
+ cloudDist = new Timer(3000);
+  cloudDist.start();
 
   size(800, 500);
   grassx = width;
@@ -128,9 +130,19 @@ void drawPlay() {
     c.display();
     c.move();
   }
-  image(cloud1, 50, -40, 350, 300);
-  image(cloud2, 500, -40, 250, 300);
-  image(cloud2, 300, -20, 250, 200);
+ if (cloudDist.isFinished()) {
+    //add clouds
+    clouds.add(new Cloud(850, loadImage("cloud1.png")));
+    //restart timer
+    cloudDist.start();
+  }
+   for (Cloud c : clouds) {
+    c.display();
+    c.move();
+  }
+  //image(cloud1, 50, -40, 350, 300);
+  //image(cloud2, 500, -40, 250, 300);
+ // image(cloud2, 300, -20, 250, 200);
   image(grass1, -80, 30, 1000, 950);
   image(grassa, -80, 30, 1000, 950);
   moveGrass();
