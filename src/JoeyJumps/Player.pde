@@ -8,6 +8,7 @@ class Player {
   float gravity = 0.5;
   float jumpPower = -15;
   float ground = 480;
+  int health;
 
   boolean onGround = true;
 
@@ -17,6 +18,7 @@ class Player {
   Player(PApplet app, float x, float y) {
     this.x = x;
     this.y = y;
+    health = 3;
 
     idleAnimation = new Gif(app, "kangaroo3.gif");
     jumpAnimation = new Gif(app, "kangaroo3.gif");
