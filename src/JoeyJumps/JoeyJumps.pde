@@ -42,7 +42,7 @@ void setup() {
   leaDist.start();
   CoiDist = new Timer (3000);
   CoiDist.start();
-  cloudDist = new Timer(3000);
+  cloudDist = new Timer(700);
   cloudDist.start();
 
   size(800, 500);
@@ -142,7 +142,7 @@ void drawPlay() {
   // image(cloud2, 300, -20, 250, 200);
   image(grass1, -80, 30, 1000, 950);
   image(grassa, -80, 30, 1000, 950);
-  moveGrass();
+  //moveGrass();
   //image(grass2, -30, 305, 200, 150);
   //image(grass3, 40, 307, 200, 150);
   //image(grass4, 75, 320, 200, 150);
@@ -171,7 +171,7 @@ void drawPlay() {
   coin[0].move();
   drawScorePanel();
   drawCoinPanel();
-  moveGrass();
+  //moveGrass();
 }
 
 void drawScorePanel() {
@@ -212,12 +212,12 @@ void mousePressed() {
   joey.jump();
 }
 
-void moveGrass() {
+//void moveGrass() {
   //change x
   //display graphic
-  grassx = grassx -7;
-  image(grassa, grassx, 259, 800, 200);
-  if (grassx < -6) {
-    grassx = width;
-  }
-}
+  //grassx = grassx -7;
+  //image(grassa, grassx, 259, 800, 200);
+  //if (grassx < -6) {
+    //grassx = width;
+  //}
+//}
