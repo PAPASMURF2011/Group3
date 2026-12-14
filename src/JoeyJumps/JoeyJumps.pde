@@ -76,6 +76,9 @@ void drawStart() {
 void drawPlay() {
   background(#7CBFF5);
   score+=1;
+ if (joey.health == 0) {
+  screen = 'g';
+  }
   //text("Playing", 0, 0);
   if (objDist.isFinished()) {
     //add object
