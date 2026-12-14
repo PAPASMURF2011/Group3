@@ -87,7 +87,7 @@ void drawPlay() {
     Obstacle o = obstacles.get(i);
     o.display();
     o.move();
-    if (o.collision(o.x, o.y, 135, joey.x, joey.y , 125)&& joey.y > 400) {
+    if (o.collision(o.x, o.y, 135, joey.x, joey.y , 125)&& joey.y > 450) {
       joey.health = joey.health-1;
       obstacles.remove(o);
     }
