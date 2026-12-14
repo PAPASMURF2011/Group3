@@ -3,7 +3,7 @@ import gifAnimation.*;
 char screen = 's';  // start, play, game over, win
 int score = 0;
 int coins = 0;
-PImage p1;
+PImage p1, p2;
 //import gifAnimation.*;
 Gif myAnimation;
 Player joey;
@@ -25,6 +25,7 @@ void setup() {
   joey = new Player(this, 100, 500);
   grass1 = loadImage("grass1.png");
   p1 = loadImage("startScreen.png");
+  p2 = loadImage("gameover.png");
   grassa = loadImage("grassa.gif");
   objDist = new Timer(5000);
   objDist.start();
@@ -151,6 +152,7 @@ void drawCoinPanel () {
 }
 
 void drawGameOver() {
+  image(p2, 0, 0);
   text("Game Over. Final score: " + score, 30, 50);
 }
 
