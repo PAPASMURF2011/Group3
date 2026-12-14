@@ -14,7 +14,7 @@ Elle Birgenheier
 Isabella Cox
 
 # Overview
-Working app or game name: Kangaroo game
+Working app or game name: Joey Jumps
 
 This app would be used by anybody who is bored and wants to play a game
 
