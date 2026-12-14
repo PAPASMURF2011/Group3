@@ -148,12 +148,13 @@ void drawScorePanel() {
 //William Davis Method
 void drawCoinPanel () {
   fill(0);
-  text("Coins:" + coins, 30, 55);
+  text("Coins: " + coins, 30, 55);
+  text("Health: " + joey.health, 30, 115);
 }
 
 void drawGameOver() {
-  image(p2, 0, 0);
-  text("Game Over. Final score: " + score, 30, 50);
+  image(p2, 0, 0, 800, 500);
+  text("Final score: " + score, 300, 300);
 }
 
 void drawWin() {
