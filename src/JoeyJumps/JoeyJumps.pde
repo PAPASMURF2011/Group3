@@ -158,6 +158,7 @@ void drawCoinPanel () {
 void drawGameOver() {
   image(p2, 0, 0, 800, 500);
   text("Final score: " + score, 300, 300);
+ text("Press Space to Play", 255, 375);
 }
 
 void drawWin() {
