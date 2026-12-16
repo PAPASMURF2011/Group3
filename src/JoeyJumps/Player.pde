@@ -5,8 +5,8 @@ class Player {
   float w = 250; 
   float h = 250; 
   float velocityY = 0;
-  float gravity = 0.5;
-  float jumpPower = -15;
+  float gravity = 1;
+  float jumpPower = -20;
   float ground = 480;
   int health;
 
