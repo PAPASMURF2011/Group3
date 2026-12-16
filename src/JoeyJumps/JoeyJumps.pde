@@ -27,7 +27,7 @@ void setup() {
   p1 = loadImage("startScreen.png");
   p2 = loadImage("gameover.png");
   grassa = loadImage("grassa.gif");
-  objDist = new Timer(5000);
+  objDist = new Timer(2000);
   objDist.start();
   leaDist = new Timer(4000);
   leaDist.start();
