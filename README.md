@@ -1,5 +1,5 @@
 
-# Group3
+# Joey Jumps
 
 Make sure to download the Animation Library in Processing in order to run the project sucessfully.
 
